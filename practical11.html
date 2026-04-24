@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HTML5 APIs Demo</title>
+    <style>
+        #dragBox {
+            width: 100px;
+            height: 100px;
+            background-color: red;
+            cursor: move;
+        }
+
+        #dropArea {
+            width: 200px;
+            height: 200px;
+            border: 2px dashed black;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Drag and Drop</h2>
+
+<div id="dragBox" draggable="true" ondragstart="drag(event)"></div>
+
+<div id="dropArea" ondrop="drop(event)" ondragover="allowDrop(event)">
+    Drop Here
+</div>
+
+<h2>Geolocation</h2>
+<button onclick="getLocation()">Get Location</button>
+<p id="location"></p>
+
+<h2>Web Storage</h2>
+<input type="text" id="name" placeholder="Enter Name">
+<button onclick="saveData()">Save</button>
+<button onclick="loadData()">Load</button>
+<p id="result"></p>
+
+<script>
+    function allowDrop(ev) {
+        ev.preventDefault();
+    }
+
+    function drag(ev) {
+        ev.dataTransfer.setData("text", ev.target.id);
+    }
+
+    function drop(ev) {
+        ev.preventDefault();
+        var data = ev.dataTransfer.getData("text");
+        ev.target.appendChild(document.getElementById(data));
+    }
+
+    function getLocation() {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(function(position) {
+                document.getElementById("location").innerHTML =
+                    "Latitude: " + position.coords.latitude +
+                    "<br>Longitude: " + position.coords.longitude;
+            });
+        }
+    }
+
+    function saveData() {
+        let name = document.getElementById("name").value;
+        localStorage.setItem("username", name);
+    }
+
+    function loadData() {
+        let data = localStorage.getItem("username");
+        document.getElementById("result").innerHTML = data;
+    }
+</script>
+
+</body>
+</html>
